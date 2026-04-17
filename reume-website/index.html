@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Professional Resume Builder - Create ATS-friendly resumes with 100+ templates">
+    <meta name="theme-color" content="#2563eb">
+    <title>ProResume Builder - 100+ Templates | ATS Friendly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f, #2563eb);
+            color: white;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .ats-badge {
+            background: #10b981;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+        }
+
+        /* Sidebar - Form */
+        .form-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            position: sticky;
+            top: 90px;
+        }
+
+        .form-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .form-sidebar::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .form-sidebar::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin: 20px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 5px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        /* Photo Upload */
+        .photo-upload {
+            text-align: center;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid #2563eb;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-preview i {
+            font-size: 40px;
+            color: #9ca3af;
+        }
+
+        .btn-add {
+            background: #eff6ff;
+            color: #2563eb;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px 0;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #dbeafe;
+        }
+
+        .btn-remove {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .dynamic-item {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Templates Grid */
+        .template-selector {
+            margin-bottom: 20px;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .template-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 11px;
+        }
+
+        .template-card:hover {
+            border-color: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .template-card.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        /* Resume Preview Area */
+        .preview-area {
+            background: #e5e7eb;
+            border-radius: 20px;
+            padding: 20px;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            position: sticky;
+            top: 90px;
+        }
+
+        .resume-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .resume-content {
+            padding: 30px;
+        }
+
+        .download-btn-fixed {
+            position: sticky;
+            bottom: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            margin: 0 20px 20px 20px;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+            transition: 0.2s;
+        }
+
+        .download-btn-fixed:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* ATS Friendly Tips */
+        .ats-tips {
+            background: #fef3c7;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .ats-tips i {
+            color: #d97706;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .form-sidebar, .preview-area {
+                position: static;
+                height: auto;
+            }
+            .template-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px;
+            }
+            .main-container {
+                padding: 10px;
+            }
+            .template-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .resume-content {
+                padding: 15px;
+            }
+        }
+
+        /* Template Styles */
+        .template-modern .resume-header {
+            background: linear-gradient(135deg, #1e3a5f, #2563eb);
+            color: white;
+            padding: 25px;
+            margin: -30px -30px 20px -30px;
+        }
+        
+        .template-classic .resume-header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .template-minimal {
+            font-family: 'Inter', monospace;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1><i class="fas fa-file-alt"></i> ProResume Builder</h1>
+                <p>Create ATS-Friendly Resumes in Minutes</p>
+            </div>
+            <div class="ats-badge">
+                <i class="fas fa-robot"></i> ATS Optimized · 100+ Templates
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Sidebar - Form -->
+        <div class="form-sidebar">
+            <!-- Photo Upload -->
+            <div class="photo-upload">
+                <div class="photo-preview" onclick="document.getElementById('photoInput').click()">
+                    <i class="fas fa-camera" id="photoIcon"></i>
+                    <img id="photoImg" style="display:none;">
+                </div>
+                <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadPhoto(this)">
+                <p style="font-size:12px; color:#6b7280;">Click to add photo</p>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="section-title"><i class="fas fa-user"></i> Personal Details</div>
+            <div class="input-group"><label>Full Name</label><input type="text" id="fullName" placeholder="John Doe"></div>
+            <div class="input-group"><label>Job Title</label><input type="text" id="jobTitle" placeholder="Software Engineer"></div>
+            <div class="input-group"><label>Email</label><input type="email" id="email" placeholder="john@example.com"></div>
+            <div class="input-group"><label>Phone</label><input type="tel" id="phone" placeholder="+1 234 567 8900"></div>
+            <div class="input-group"><label>Location</label><input type="text" id="location" placeholder="New York, NY"></div>
+            <div class="input-group"><label>LinkedIn</label><input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe"></div>
+            <div class="input-group"><label>Portfolio</label><input type="text" id="portfolio" placeholder="johndoe.com"></div>
+
+            <!-- Professional Summary -->
+            <div class="section-title"><i class="fas fa-align-left"></i> Professional Summary</div>
+            <div class="input-group"><textarea id="summary" rows="3" placeholder="Results-driven professional with 5+ years of experience..."></textarea></div>
+
+            <!-- Work Experience -->
+            <div class="section-title"><i class="fas fa-briefcase"></i> Work Experience</div>
+            <div id="expContainer"></div>
+            <button class="btn-add" onclick="addExperience()"><i class="fas fa-plus"></i> Add Experience</button>
+
+            <!-- Education -->
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+            <div id="eduContainer"></div>
+            <button class="btn-add" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+
+            <!-- Skills -->
+            <div class="section-title"><i class="fas fa-code"></i> Skills</div>
+            <div id="skillsContainer" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px;"><input type="text" id="skillInput" placeholder="e.g., React, Python" style="flex:1;"><button class="btn-add" onclick="addSkill()">Add</button></div>
+
+            <!-- Certifications -->
+            <div class="section-title"><i class="fas fa-certificate"></i> Certifications</div>
+            <div id="certContainer"></div>
+            <button class="btn-add" onclick="addCertification()"><i class="fas fa-plus"></i> Add Certification</button>
+
+            <!-- Languages -->
+            <div class="section-title"><i class="fas fa-language"></i> Languages</div>
+            <div id="langContainer" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px;"><input type="text" id="langInput" placeholder="e.g., Spanish (Fluent)" style="flex:1;"><button class="btn-add" onclick="addLanguage()">Add</button></div>
+
+            <!-- Templates -->
+            <div class="section-title"><i class="fas fa-palette"></i> Choose Template (100+)</div>
+            <div class="template-selector">
+                <div class="template-grid" id="templateGrid"></div>
+            </div>
+
+            <!-- ATS Tips -->
+            <div class="ats-tips">
+                <i class="fas fa-lightbulb"></i> <strong>ATS Friendly Tips:</strong><br>
+                • Use standard section headings<br>
+                • Include keywords from job description<br>
+                • Avoid tables and images<br>
+                • Save as PDF for best results
+            </div>
+        </div>
+
+        <!-- Right Sidebar - Resume Preview -->
+        <div class="preview-area">
+            <div class="resume-card" id="resumeCard">
+                <div class="resume-content" id="resumeContent">
+                    <!-- Dynamic resume will appear here -->
+                </div>
+            </div>
+            <button class="download-btn-fixed" onclick="downloadResume()">
+                <i class="fas fa-download"></i> Download Resume (PDF)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let experiences = [];
+        let educations = [];
+        let skills = [];
+        let certifications = [];
+        let languages = [];
+        let currentTemplate = 'modern';
+        let userPhoto = null;
+
+        // Generate 100+ templates dynamically
+        const templates = [];
+        const templateNames = ['Modern', 'Classic', 'Minimal', 'Elegant', 'Corporate', 'Creative', 'Executive', 'Tech', 'Academic', 'Simple'];
+        const colors = ['#2563eb', '#7c3aed', '#dc2626', '#059669', '#d97706', '#0891b2', '#4f46e5', '#db2777', '#ea580c', '#16a34a'];
+        
+        for(let i = 0; i < 100; i++) {
+            templates.push({
+                id: i,
+                name: templateNames[i % templateNames.length] + ' ' + (Math.floor(i/10)+1),
+                color: colors[i % colors.length],
+                style: i % 4
+            });
+        }
+
+        // Render template grid
+        function renderTemplateGrid() {
+            let html = '';
+            templates.slice(0, 20).forEach(t => {
+                html += `
+                    <div class="template-card ${currentTemplate == t.id ? 'active' : ''}" onclick="selectTemplate(${t.id})">
+                        <div class="template-preview" style="background: linear-gradient(135deg, ${t.color}, ${t.color}cc);"></div>
+                        <div style="font-size:10px;">${t.name}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('templateGrid').innerHTML = html + '<div class="template-card" style="background:#f3f4f6;"><i class="fas fa-ellipsis-h"></i><br>+80 more</div>';
+        }
+
+        function selectTemplate(id) {
+            currentTemplate = id;
+            renderTemplateGrid();
+            updateResumePreview();
+        }
+
+        // Photo upload
+        function uploadPhoto(input) {
+            if(input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    userPhoto = e.target.result;
+                    document.getElementById('photoImg').src = userPhoto;
+                    document.getElementById('photoImg').style.display = 'block';
+                    document.getElementById('photoIcon').style.display = 'none';
+                    updateResumePreview();
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Dynamic form functions
+        function addExperience() {
+            experiences.push({ title: '', company: '', period: '', description: '' });
+            renderExperienceForm();
+        }
+
+        function renderExperienceForm() {
+            let html = '';
+            experiences.forEach((exp, i) => {
+                html += `<div class="dynamic-item">
+                    <input type="text" placeholder="Job Title" value="${escapeHtml(exp.title)}" onchange="experiences[${i}].title=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Company" value="${escapeHtml(exp.company)}" onchange="experiences[${i}].company=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Period (e.g., 2020-2024)" value="${escapeHtml(exp.period)}" onchange="experiences[${i}].period=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <textarea placeholder="Key achievements..." rows="2" onchange="experiences[${i}].description=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">${escapeHtml(exp.description)}</textarea>
+                    <button class="btn-remove" onclick="experiences.splice(${i},1); renderExperienceForm(); updateResumePreview()">Remove</button>
+                </div>`;
+            });
+            document.getElementById('expContainer').innerHTML = html || '<p style="color:#9ca3af; font-size:12px;">No experience added</p>';
+        }
+
+        function addEducation() {
+            educations.push({ degree: '', institution: '', year: '' });
+            renderEducationForm();
+        }
+
+        function renderEducationForm() {
+            let html = '';
+            educations.forEach((edu, i) => {
+                html += `<div class="dynamic-item">
+                    <input type="text" placeholder="Degree" value="${escapeHtml(edu.degree)}" onchange="educations[${i}].degree=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Institution" value="${escapeHtml(edu.institution)}" onchange="educations[${i}].institution=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Year" value="${escapeHtml(edu.year)}" onchange="educations[${i}].year=this.value; updateResumePreview()" style="width:100%; padding:8px; border-radius:8px;">
+                    <button class="btn-remove" onclick="educations.splice(${i},1); renderEducationForm(); updateResumePreview()">Remove</button>
+                </div>`;
+            });
+            document.getElementById('eduContainer').innerHTML = html || '<p style="color:#9ca3af; font-size:12px;">No education added</p>';
+        }
+
+        function addSkill() {
+            let skill = document.getElementById('skillInput').value.trim();
+            if(skill) {
+                skills.push(skill);
+                document.getElementById('skillInput').value = '';
+                renderSkills();
+                updateResumePreview();
+            }
+        }
+
+        function renderSkills() {
+            let html = skills.map((s, i) => `<span class="skill-tag">${escapeHtml(s)} <span style="cursor:pointer; margin-left:5px;" onclick="skills.splice(${i},1); renderSkills(); updateResumePreview()">✖</span></span>`).join('');
+            document.getElementById('skillsContainer').innerHTML = html || '<p style="color:#9ca3af; font-size:12px;">No skills added</p>';
+        }
+
+        function addCertification() {
+            certifications.push({ name: '', issuer: '', year: '' });
+            renderCertificationForm();
+        }
+
+        function renderCertificationForm() {
+            let html = '';
+            certifications.forEach((cert, i) => {
+                html += `<div class="dynamic-item">
+                    <input type="text" placeholder="Certification Name" value="${escapeHtml(cert.name)}" onchange="certifications[${i}].name=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Issuer" value="${escapeHtml(cert.issuer)}" onchange="certifications[${i}].issuer=this.value; updateResumePreview()" style="width:100%; margin-bottom:5px; padding:8px; border-radius:8px;">
+                    <input type="text" placeholder="Year" value="${escapeHtml(cert.year)}" onchange="certifications[${i}].year=this.value; updateResumePreview()" style="width:100%; padding:8px; border-radius:8px;">
+                    <button class="btn-remove" onclick="certifications.splice(${i},1); renderCertificationForm(); updateResumePreview()">Remove</button>
+                </div>`;
+            });
+            document.getElementById('certContainer').innerHTML = html || '<p style="color:#9ca3af; font-size:12px;">No certifications added</p>';
+        }
+
+        function addLanguage() {
+            let lang = document.getElementById('langInput').value.trim();
+            if(lang) {
+                languages.push(lang);
+                document.getElementById('langInput').value = '';
+                renderLanguages();
+                updateResumePreview();
+            }
+        }
+
+        function renderLanguages() {
+            let html = languages.map((l, i) => `<span class="skill-tag">${escapeHtml(l)} <span style="cursor:pointer;" onclick="languages.splice(${i},1); renderLanguages(); updateResumePreview()">✖</span></span>`).join('');
+            document.getElementById('langContainer').innerHTML = html || '<p style="color:#9ca3af; font-size:12px;">No languages added</p>';
+        }
+
+        // Update resume preview
+        function updateResumePreview() {
+            const name = document.getElementById('fullName').value || 'Your Name';
+            const jobTitle = document.getElementById('jobTitle').value || 'Professional';
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const location = document.getElementById('location').value;
+            const linkedin = document.getElementById('linkedin').value;
+            const portfolio = document.getElementById('portfolio').value;
+            const summary = document.getElementById('summary').value || 'Professional summary not provided.';
+
+            const expHtml = experiences.map(e => `<div style="margin-bottom:15px;"><strong>${escapeHtml(e.title || 'Title')}</strong> at ${escapeHtml(e.company || 'Company')}<br><span style="color:#6b7280; font-size:12px;">${escapeHtml(e.period || 'Period')}</span><br><span style="font-size:13px;">${escapeHtml(e.description || '')}</span></div>`).join('');
+            const eduHtml = educations.map(e => `<div><strong>${escapeHtml(e.degree || 'Degree')}</strong><br>${escapeHtml(e.institution || 'Institution')} (${escapeHtml(e.year || 'Year')})</div><br>`).join('');
+            const skillsHtml = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('');
+            const certHtml = certifications.map(c => `<div>• ${escapeHtml(c.name)} - ${escapeHtml(c.issuer)} (${escapeHtml(c.year)})</div>`).join('');
+            const langHtml = languages.map(l => `<span class="skill-tag">${escapeHtml(l)}</span>`).join('');
+
+            const photoHtml = userPhoto ? `<img src="${userPhoto}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:15px;">` : '';
+
+            // Template-based styling
+            const templateStyle = templates.find(t => t.id == currentTemplate) || templates[0];
+            const accentColor = templateStyle ? templateStyle.color : '#2563eb';
+
+            const resumeHTML = `
+                <style>
+                    .resume-wrapper { font-family: 'Inter', sans-serif; }
+                    .contact-info { display: flex; flex-wrap: wrap; gap: 15px; font-size: 13px; color: #4b5563; margin: 10px 0; }
+                    .section { margin: 20px 0; }
+                    .section h3 { color: ${accentColor}; font-size: 16px; margin-bottom: 10px; border-left: 3px solid ${accentColor}; padding-left: 10px; }
+                </style>
+                <div class="resume-wrapper">
+                    <div style="text-align: center;">
+                        ${photoHtml}
+                        <h1 style="font-size: 28px; margin: 5px 0;">${escapeHtml(name)}</h1>
+                        <h3 style="color: ${accentColor}; font-size: 18px;">${escapeHtml(jobTitle)}</h3>
+                    </div>
+                    <div class="contact-info">
+                        ${email ? `<span><i class="fas fa-envelope"></i> ${escapeHtml(email)}</span>` : ''}
+                        ${phone ? `<span><i class="fas fa-phone"></i> ${escapeHtml(phone)}</span>` : ''}
+                        ${location ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(location)}</span>` : ''}
+                        ${linkedin ? `<span><i class="fab fa-linkedin"></i> ${escapeHtml(linkedin)}</span>` : ''}
+                        ${portfolio ? `<span><i class="fas fa-globe"></i> ${escapeHtml(portfolio)}</span>` : ''}
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-user"></i> Professional Summary</h3>
+                        <p>${escapeHtml(summary)}</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        ${expHtml || '<p>No experience added</p>'}
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        ${eduHtml || '<p>No education added</p>'}
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-code"></i> Skills</h3>
+                        <div>${skillsHtml || '<p>No skills added</p>'}</div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                        ${certHtml || '<p>No certifications added</p>'}
+                    </div>
+                    
+                    <div class="section">
+                        <h3><i class="fas fa-language"></i> Languages</h3>
+                        <div>${langHtml || '<p>No languages added</p>'}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('resumeContent').innerHTML = resumeHTML;
+        }
+
+        // Download PDF
+        function downloadResume() {
+            const element = document.getElementById('resumeCard').cloneNode(true);
+            element.style.padding = '20px';
+            element.style.backgroundColor = 'white';
+            
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: `Resume_${document.getElementById('fullName').value || 'Candidate'}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, letterRendering: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function escapeHtml(str) {
+            if(!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Auto-update on input
+        const inputs = ['fullName', 'jobTitle', 'email', 'phone', 'location', 'linkedin', 'portfolio', 'summary'];
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', () => updateResumePreview());
+        });
+
+        // Initialize
+        renderTemplateGrid();
+        renderExperienceForm();
+        renderEducationForm();
+        renderSkills();
+        renderCertificationForm();
+        renderLanguages();
+        updateResumePreview();
+    </script>
+</body>
+</html>
